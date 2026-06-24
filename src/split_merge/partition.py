@@ -33,15 +33,22 @@ class Bucket:
         return len(self.paths)
 
 
-def _top_level_dir(path: str) -> str:
-    head, _, _ = path.partition("/")
-    return head or "."
+def _parent_dir(path: str) -> str:
+    """Key files by their immediate parent directory.
+
+    Using the immediate parent (not top-level dir) lets the bin-packer
+    fan out 50 files across 10 workers cleanly when those files all live
+    under one top-level dir like ``src/``. The top-level dir loses its
+    signal as a partition key the moment a monorepo gets non-trivial.
+    """
+    parent, _, _ = path.rpartition("/")
+    return parent or "."
 
 
-def _group_by_top_dir(paths: Iterable[str]) -> dict[str, list[str]]:
+def _group_by_parent(paths: Iterable[str]) -> dict[str, list[str]]:
     groups: dict[str, list[str]] = defaultdict(list)
     for path in paths:
-        groups[_top_level_dir(path)].append(path)
+        groups[_parent_dir(path)].append(path)
     for files in groups.values():
         files.sort()
     return dict(groups)
@@ -65,7 +72,7 @@ def split_plan(paths: Iterable[str], workers: int) -> list[Bucket]:
     if len(set(materialised)) != len(materialised):
         raise ValueError("duplicate paths in input")
 
-    groups = _group_by_top_dir(materialised)
+    groups = _group_by_parent(materialised)
     # Sort group keys largest-first; ties broken by name for determinism.
     ordered_keys = sorted(groups, key=lambda k: (-len(groups[k]), k))
 
