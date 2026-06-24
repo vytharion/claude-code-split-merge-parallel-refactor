@@ -35,7 +35,7 @@ uv sync
 uv run pytest -q
 ```
 
-Expected output: `27 passed in 0.X seconds`.
+Expected output: `34 passed in ~1s`.
 
 ## Commit walkthrough
 
@@ -43,12 +43,12 @@ The lessons land chronologically. Every commit leaves the tree in a runnable sta
 
 | Step | Commit | Description |
 |---|---|---|
-| 0 | (init) | Project scaffold — README, pyproject, gitignore |
-| 1 | (lesson 1) | `SubagentReport` Pydantic model + serialization tests |
-| 2 | (lesson 2) | `split_plan()` partitioner with disjoint-set invariant |
-| 3 | (lesson 3) | `SubagentRunner` subprocess wrapper with fake driver |
-| 4 | (lesson 4) | `merge_reports()` with overlap detection + change-log |
-| 5 | (lesson 5) | Parallel orchestrator + benchmark harness |
+| 0 | [`9afe93b`](https://github.com/vytharion/claude-code-split-merge-parallel-refactor/commit/9afe93b) | Project scaffold — README, pyproject, gitignore |
+| 1 | [`51a7233`](https://github.com/vytharion/claude-code-split-merge-parallel-refactor/commit/51a7233) | `SubagentReport` Pydantic model + serialization tests |
+| 2 | [`f3ac27b`](https://github.com/vytharion/claude-code-split-merge-parallel-refactor/commit/f3ac27b) | `split_plan()` partitioner with disjoint-set invariant |
+| 3 | [`bc3f558`](https://github.com/vytharion/claude-code-split-merge-parallel-refactor/commit/bc3f558) | `SubagentRunner` subprocess wrapper with fake driver |
+| 4 | [`856fd97`](https://github.com/vytharion/claude-code-split-merge-parallel-refactor/commit/856fd97) | `merge_reports()` with overlap detection + change-log |
+| 5 | [`8eef943`](https://github.com/vytharion/claude-code-split-merge-parallel-refactor/commit/8eef943) | Parallel orchestrator + benchmark harness |
 
 To replay a specific step:
 
